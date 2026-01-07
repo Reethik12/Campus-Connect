@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Professional font stack */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* ---------- CORE COLORS (NEUTRAL, PRODUCT-GRADE) ---------- */
+    --background: 0 0% 100%;
+    --foreground: 222 22% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 22% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 22% 12%;
+
+    --primary: 221 83% 53%; /* clean blue */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 16% 96%;
+    --secondary-foreground: 222 22% 12%;
+
+    --muted: 220 16% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 220 16% 96%;
+    --accent-foreground: 222 22% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+
+    --radius: 0.625rem;
+
+    /* ---------- SHADOWS (REAL PRODUCT STYLE) ---------- */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 24px rgba(0,0,0,0.12);
+  }
+
+  .dark {
+    --background: 222 22% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 22% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+  }
+
+  h1 {
+    @apply text-4xl font-bold tracking-tight;
+  }
+
+  h2 {
+    @apply text-3xl font-semibold tracking-tight;
+  }
+
+  h3 {
+    @apply text-2xl font-semibold;
+  }
+
+  h4 {
+    @apply text-xl font-semibold;
+  }
+
+  p {
+    @apply text-[15px] leading-relaxed text-muted-foreground;
+  }
+}
+
+/* ---------- UTILITIES ---------- */
+@layer utilities {
+  .card {
+    @apply bg-card border border-border rounded-lg shadow-sm;
+  }
+
+  .card-hover {
+    @apply transition-shadow hover:shadow-md;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-6;
+  }
+
+  .section {
+    @apply py-16;
+  }
+}
+
+/* ---------- COMPONENT HELPERS ---------- */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md
+           bg-primary px-6 py-2.5 text-sm font-medium
+           text-primary-foreground
+           transition-colors hover:opacity-90;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md
+           border border-border bg-background px-6 py-2.5
+           text-sm font-medium transition-colors
+           hover:bg-secondary;
+  }
+}
+
+/* ---------- REMOVE AI-STYLE EFFECTS ---------- */
+/* (No gradients, no glow, no fancy animations) */
+
+/* ---------- GOOGLE PLACES AUTOCOMPLETE FIX ---------- */
+.pac-container {
+  z-index: 999999 !important;
+}
